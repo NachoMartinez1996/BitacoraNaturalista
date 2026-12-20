@@ -16,6 +16,8 @@ Se mantiene la arquitectura React Native. Para Android se necesitan Node según 
 
 La compilación Android y la prueba del selector de archivos en un teléfono quedan pendientes. No hay APK publicado todavía.
 
+Para intentar una instalación de prueba sin computadora: activar GitHub Actions en el fork, abrir el workflow manual **Bitácora Naturalista · APK de prueba**, pulsar Run workflow y descargar el artefacto ZIP cuando finalice correctamente. Extraer e instalar el APK en Android. Esta compilación usa un identificador `.preview` independiente, firma de depuración y modelos públicos. No usar como versión definitiva para datos importantes: las claves de depuración de distintos runners pueden variar, por lo que futuras instalaciones podrían requerir desinstalar la preview y perder sus datos. Las funciones de red que requieren claves (mapas, sesión, etc.) no están configuradas.
+
 ## Hoja de ruta
 
 1. Compilar una versión de prueba Android y verificar cámara, exportación offline y almacenamiento.

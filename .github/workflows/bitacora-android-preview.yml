@@ -1,0 +1,43 @@
+name: Bitácora Naturalista · APK de prueba
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Preparar SDK y NDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+      - name: Configuración de prueba sin credenciales
+        run: |
+          cp config.example.ts config.ts
+          printf '%s\n' '<resources><string name="gmaps_api_key">PREVIEW_NO_MAPS_KEY</string></resources>' > android/app/src/main/res/values/config.xml
+      - name: Descargar modelos públicos
+        run: |
+          npm run add-example-model -- --androidFlavor release
+          test -s android/app/src/release/assets/camera/INatVision_Small_2_fact256_8bit.tflite
+          test -s android/app/src/release/assets/camera/INatGeomodel_Small_2_8bit.tflite
+          test -s android/app/src/release/assets/camera/taxonomy.csv
+          test -f utility/commonNames/index.ts
+      - name: Compilar APK de prueba
+        working-directory: android
+        run: ./gradlew assembleRelease -PbitacoraPreview=true -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - uses: actions/upload-artifact@v6
+        with:
+          name: BitacoraNaturalista-Android-preview
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14

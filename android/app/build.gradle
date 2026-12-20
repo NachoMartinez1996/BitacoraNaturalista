@@ -61,6 +61,7 @@ def enableProguardInReleaseBuilds = false
 
 // Set private Bitácora signing properties outside version control.
 def pass = project.findProperty("BITACORA_RELEASE_KEY_PASSWORD") ?: ""
+def bitacoraPreview = project.findProperty("bitacoraPreview") == "true"
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -111,7 +112,12 @@ android {
         release {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            signingConfig signingConfigs.release
+            if (bitacoraPreview) {
+                applicationIdSuffix ".preview"
+                signingConfig signingConfigs.debug
+            } else {
+                signingConfig signingConfigs.release
+            }
             ndk {
                 // attempt to get rid of warning in Play Console
                 debugSymbolLevel "FULL"
