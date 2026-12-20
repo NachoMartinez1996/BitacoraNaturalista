@@ -17,6 +17,7 @@ import DeleteModal from "../Modals/DeleteModal";
 import type { DrawerStackScreenProps } from "../Navigation/types";
 import LoadingWheel from "../UIComponents/LoadingWheel";
 import ViewWithHeader from "../UIComponents/Screens/ViewWithHeader";
+import CollectionExportPanel from "./CollectionExportPanel";
 import ObsList from "./ObsList";
 
 type Section = ReturnType<typeof createSectionList>[number];
@@ -119,7 +120,7 @@ const Observations = ( ) => {
     // otherwise hard to use search in languages with characters
     if ( text.length >= 1 ) {
       Realm.open( realmConfig ).then( ( realm ) => {
-        const species = realm.objects( ObservationRealm ).filtered( `taxon.name CONTAINS[c] '${text}' OR taxon.preferredCommonName CONTAINS[c] '${text}'` );
+        const species = realm.objects( ObservationRealm ).filtered( "taxon.name CONTAINS[c] $0 OR taxon.preferredCommonName CONTAINS[c] $0", text );
         setupObsList( species, true );
       } ).catch( ( ) => {
         // console.log( "Err: ", err )
@@ -183,14 +184,17 @@ const Observations = ( ) => {
         {loading
           ? <LoadingWheel color={colors.seekForestGreen} />
           : (
-            <ObsList
-              fetchFilteredObservations={fetchFilteredObservations}
-              observations={observations}
-              searchText={searchText}
-              clearText={clearText}
-              openModal={openModal}
-              updateObs={updateObs}
-            />
+            <>
+              <CollectionExportPanel />
+              <ObsList
+                fetchFilteredObservations={fetchFilteredObservations}
+                observations={observations}
+                searchText={searchText}
+                clearText={clearText}
+                openModal={openModal}
+                updateObs={updateObs}
+              />
+            </>
           )}
       </View>
     </ViewWithHeader>

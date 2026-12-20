@@ -3,7 +3,6 @@ import * as React from "react";
 import { Image, Pressable, View } from "react-native";
 
 import icons from "../../assets/icons";
-import logoImages from "../../assets/logos";
 import i18n from "../../i18n";
 import { baseTextStyles } from "../../styles/textStyles";
 import { imageStyles, textStyles, viewStyles } from "../../styles/uiComponents/sideMenu";
@@ -56,7 +55,7 @@ const SideMenu = ( { navigation }: Props ) => {
         accessible
         onPress={( ) => navigate( "Home" )}
       >
-        <Image source={logoImages.seek} style={imageStyles.seekLogo} />
+        <StyledText style={[baseTextStyles.sideMenu, textStyles.text]}>Bitácora Naturalista</StyledText>
       </Pressable>
       {renderMenuItems( )}
     </View>

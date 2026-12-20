@@ -4,18 +4,6 @@ apply plugin: "com.facebook.react"
 
 
 
-def getPassword(String currentUser, String keyChain) {
-   def stdout = new ByteArrayOutputStream()
-   def stderr = new ByteArrayOutputStream()
-   exec {
-       commandLine 'security', '-q', 'find-generic-password', '-a', currentUser, '-s', keyChain, '-w'
-       standardOutput = stdout
-       errorOutput = stderr
-       ignoreExitValue true
-   }
-   //noinspection GroovyAssignabilityCheck
-      stdout.toString().trim()
-}
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -71,9 +59,8 @@ react {
  */
 def enableProguardInReleaseBuilds = false
 
-// If global gradle.properties has SEEK_RELEASE_KEY_PASSWORD defined, use it, otherwise use the keychain
-// Do not add the keychain password to android/app/gradle.properties to not add it to version control instead use global
-def pass = project.hasProperty('SEEK_RELEASE_KEY_PASSWORD') ? project.property('SEEK_RELEASE_KEY_PASSWORD') : getPassword("iNaturalist.org","inaturalist-android");
+// Set private Bitácora signing properties outside version control.
+def pass = project.findProperty("BITACORA_RELEASE_KEY_PASSWORD") ?: ""
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -98,7 +85,7 @@ android {
 
     namespace "org.inaturalist.seek"
     defaultConfig {
-        applicationId "org.inaturalist.seek"
+        applicationId "ar.nachomartinez.bitacoranaturalista"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 424
@@ -111,9 +98,9 @@ android {
     
     signingConfigs {
         release {
-            storeFile file(SEEK_RELEASE_STORE_FILE)
+            storeFile file(project.findProperty("BITACORA_RELEASE_STORE_FILE") ?: "bitacora-release.keystore")
             storePassword pass
-            keyAlias SEEK_RELEASE_KEY_ALIAS
+            keyAlias (project.findProperty("BITACORA_RELEASE_KEY_ALIAS") ?: "bitacora")
             keyPassword pass
         }
     }

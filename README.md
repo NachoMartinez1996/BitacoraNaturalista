@@ -1,3 +1,34 @@
+# Bitácora Naturalista
+
+Aplicación personal de naturalismo de Ignacio Ariel Martinez, derivada de [Seek de iNaturalist](https://github.com/inaturalist/SeekReactNative). Proyecto independiente, no oficial. Se conserva la licencia MIT y la atribución original.
+
+## Primera etapa (en desarrollo)
+
+- Identidad Android independiente: `ar.nachomartinez.bitacoranaturalista`. Se instala por separado de Seek; no accede automáticamente a los datos privados de Seek.
+- Exportación de la colección completa desde Observaciones: CSV (Excel/Sheets), JSON (datos estructurados), GeoJSON (SIG/QGIS) y HTML (fichas imprimibles, todavía sin fotografías).
+- No requiere conexión para exportar. Coordenadas desactivadas por defecto; habilitarlas explícitamente para obtener puntos en GeoJSON.
+- Utiliza un selector de destino nativo en Android; las demás plataformas comparten el texto.
+- La base heredada guarda la primera observación de cada especie. No hay migración automática, restauración JSON ni sincronización Firebase en esta etapa.
+
+## Construcción y límites
+
+Se mantiene la arquitectura React Native. Para Android se necesitan Node según `.nvmrc`, SDK/NDK, JDK y dependencias; preparar `config.ts`, `config.xml` y modelos siguiendo las instrucciones originales más abajo. No publicar secretos ni reutilizar credenciales, firmas, cuentas o API keys de iNaturalist. Los modelos públicos de prueba tienen cobertura reducida y no equivalen al reconocimiento completo de Seek. Obtener las credenciales necesarias para servicios en línea y usar una clave de firma propia. Para la firma release configurar `BITACORA_RELEASE_STORE_FILE`, `BITACORA_RELEASE_KEY_ALIAS` y `BITACORA_RELEASE_KEY_PASSWORD` de forma privada.
+
+La compilación Android y la prueba del selector de archivos en un teléfono quedan pendientes. No hay APK publicado todavía.
+
+## Hoja de ruta
+
+1. Compilar una versión de prueba Android y verificar cámara, exportación offline y almacenamiento.
+2. Investigar reconocimiento ampliado con modelos autorizados y cobertura de Argentina.
+3. Permitir migración desde exportaciones de iNaturalist/Seek (según disponibilidad), importación JSON validada y copias fotográficas.
+4. Separar avistamientos individuales de la colección de especies; notas, identificaciones dudosas y revisión taxonómica.
+5. Fichas PDF A5/A6 con fotos, margen de perforado y selección de impresión.
+6. Plano de observaciones con capas y filtros; integración geográfica offline donde sea viable.
+7. Sincronización Firebase opcional, privada, con reglas por usuario y recuperación de conflictos.
+8. Diseño visual propio en todas las pantallas, accesibilidad y estadísticas.
+
+---
+
 # Seek App Version 2.x
 
 [Seek](https://www.inaturalist.org/pages/seek_app) is an app for identifying plants and animals. It is available on iOS and Android., if you'd like to help out, please see [CONTRIBUTING](https://github.com/inaturalist/SeekReactNative/blob/main/CONTRIBUTING.md).

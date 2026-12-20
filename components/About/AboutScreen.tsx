@@ -32,6 +32,8 @@ const AboutScreen = ( ) => {
   return (
     <ScrollWithHeader header="about.header" footer>
       <View style={[viewStyles.textContainer, isTablet && viewStyles.tabletContainer]}>
+        <StyledText style={[baseTextStyles.bodyBold, textStyles.boldText]}>Bitácora Naturalista</StyledText>
+        <StyledText style={[baseTextStyles.body, textStyles.text]}>Proyecto independiente de Ignacio Ariel Martinez, basado en Seek de iNaturalist (MIT).</StyledText>
         <Image source={logos.iNat} />
         <View style={viewStyles.marginSmall} />
         <StyledText style={[baseTextStyles.bodyBold, textStyles.boldText]}>{i18n.t( "about.seek_designed_by" )}</StyledText>

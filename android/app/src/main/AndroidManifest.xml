@@ -20,8 +20,8 @@
     <application
       android:name="org.inaturalist.seek.MainApplication"
       android:label="@string/app_name"
-      android:icon="@mipmap/ic_launcher"
-      android:roundIcon="@mipmap/ic_launcher_round"
+      android:icon="@drawable/bitacora_launcher"
+      android:roundIcon="@drawable/bitacora_launcher"
       android:allowBackup="true"
       android:fullBackupContent="@xml/my_backup_rules"
       android:theme="@style/AppTheme"
